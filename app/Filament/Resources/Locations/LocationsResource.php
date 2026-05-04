@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Filament\Resources\Locations;
+
+use App\Filament\Resources\Locations\Pages\CreateLocations;
+use App\Filament\Resources\Locations\Pages\EditLocations;
+use App\Filament\Resources\Locations\Pages\ListLocations;
+use App\Filament\Resources\Locations\Schemas\LocationsForm;
+use App\Filament\Resources\Locations\Tables\LocationsTable;
+use App\Models\Locations;
+use BackedEnum;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
+use UnitEnum;
+
+class LocationsResource extends Resource
+{
+    protected static ?string $model = Locations::class;
+    // protected static string | UnitEnum | null $navigationGroup = 'Properties';
+    // protected static ?int $navigationSort = 6;
+    protected static string | UnitEnum | null $navigationGroup = 'Content Management';
+    protected static ?string $navigationParentItem = "Properties";
+    protected static ?string $navigationLabel = 'Properties Location';
+    protected static ?int $navigationSort = 6;
+
+    // protected static string|BackedEnum|null $navigationIcon = Heroicon::MapPin;
+
+    public static function form(Schema $schema): Schema
+    {
+        return LocationsForm::configure($schema);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return LocationsTable::configure($table);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListLocations::route('/'),
+            'create' => CreateLocations::route('/create'),
+            'edit' => EditLocations::route('/{record}/edit'),
+        ];
+    }
+}

@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "./custom.css";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans:
+        "Sofia Pro", ui-sans-serif, system-ui, "Apple Color Emoji",
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --color-primary: #062623;
+    --color-primary-80: #000000cc;
+}
+
+@font-face {
+    font-family: "Sofia Pro";
+    src: url("https://srv1208808.hstgr.cloud/fonts/sofia/sofia-pro-regular-az.otf")
+        format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Sofia Pro Medium";
+    src: url("https://srv1208808.hstgr.cloud/fonts/sofia/sofia-pro-medium-az.otf")
+        format("opentype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+.font-medium {
+    font-family: "Sofia Pro Medium";
+}
+
+@media (max-width: 600px) {
+    .mflex-row.flex-col {
+        flex-direction: row !important;
+        align-items: center;
+    }
+    .bg-box p {
+        font-size: 14px !important;
+        flex: 0 0 45%;
+        line-height: 20px;
+    }
+    .bg-box {
+        padding: 12px !important;
+        border-radius: 10px;
+    }
+    .cta-section {
+        background-image: none !important;
+    }
+}
+
+.btn-v1 {
+    padding-right: 10px !important;
+    padding-left: 15px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+}
+.btn-v1 .w-9.h-9 {
+    width: 24px !important;
+    height: 24px !important;
+}
+.btn-v1 .w-9.h-9 svg {
+    width: 8px !important;
+}
+
+.re-body {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* ===== Split Heading Container ===== */
+.re-split-heading {
+    @apply overflow-hidden;
+    line-height: 1.2;
+}
+
+/* Line wrapper */
+.re-line {
+    @apply overflow-hidden;
+}
+
+/* Word animation */
+.re-word {
+    @apply inline-block translate-y-full opacity-0 transition-all duration-1000
+         ease-[cubic-bezier(0.22,1,0.36,1)];
+}
+
+.re-word.is-visible {
+    @apply translate-y-0 opacity-100;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee {
+    animation: marquee 25s linear infinite;
+    will-change: transform;
+}

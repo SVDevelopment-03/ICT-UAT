@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Filament\Resources\ApprovalLogs\Pages;
+
+use App\Filament\Resources\ApprovalLogs\ApprovalLogResource;
+use Filament\Actions\DeleteAction;
+use Filament\Resources\Pages\EditRecord;
+
+class EditApprovalLog extends EditRecord
+{
+    protected static string $resource = ApprovalLogResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            DeleteAction::make(),
+        ];
+    }
+}

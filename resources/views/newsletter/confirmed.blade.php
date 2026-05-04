@@ -1,0 +1,1 @@
+<h2>Subscription confirmed successfully.</h2>
